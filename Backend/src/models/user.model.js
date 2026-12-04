@@ -19,6 +19,9 @@ const userSchema = new mongoose.Schema({
         type:String,
         enum:['user','seller'],
         default:'user'
+    },
+    refreshToken:{
+        type:String,
     }
 })
 

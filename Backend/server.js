@@ -1,10 +1,15 @@
-require('dotenv').config();
-const express = require('express');
-const connectDB = require('./src/config/db');
+import dotenv from 'dotenv';
+import express from 'express';
+import connectDB  from'./src/config/db.js';
 import authRoutes from './src/routes/auth.routes.js'
+import cookieParser from 'cookie-parser';
+dotenv.config();
+
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+app.use(cookieParser());
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);

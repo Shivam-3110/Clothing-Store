@@ -14,3 +14,13 @@ export function createRefreshToken({userId,role}) {
    },process.env.REFRESH_TOKEN_SECRET,{expiresIn:"7Days"})
    return  refreshToken
 }
+
+
+export function readRefreshToken(refreshToken) {
+   return jwt.verify(refreshToken,process.env.REFRESH_TOKEN_SECRET)
+}
+
+export function readAccessToken(accessToken) {
+   return jwt.verify(accessToken,process.env.ACCESS_TOKEN_SECRET)
+}
+
