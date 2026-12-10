@@ -3,7 +3,7 @@ import {body, param, query} from 'express-validator';
 export const createProductValidator = [
     body('title')
     .exists().withMessage('Title is required').bail()
-    .isAlpha('en-US', {ignore: ' '}).withMessage('Title must contain only letters and spaces').bail()
+    .isAlpha('en-US', {ignore: ' -'}).withMessage('Title must contain only letters and spaces').bail()
     .isString().withMessage('Title must be a string').bail()
     .isLength({min: 3, max: 100}).withMessage('Title must be between 3 and 100 characters')
     .trim(),
@@ -29,10 +29,7 @@ export const createProductValidator = [
             throw new Error(`Invalid size(s): ${invalidSizes.join(', ')}`);
         }
         return true;
-    }),
-
-
-    
+    }),  
     (req, res, next) => {
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
