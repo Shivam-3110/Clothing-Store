@@ -1,4 +1,4 @@
-import { readAccessToken } from "../utils/auth.utils"
+import { readAccessToken } from "../utils/auth.utils.js"
 
 
 export function authenticate(req,res,next) {
