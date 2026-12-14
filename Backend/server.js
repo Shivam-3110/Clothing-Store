@@ -3,6 +3,7 @@ import express from 'express';
 import connectDB  from'./src/config/db.js';
 import authRoutes from './src/routes/auth.routes.js'
 import productRoutes from './src/routes/product.routes.js'
+import cartRoutes from './src/routes/cart.routes.js'
 import cookieParser from 'cookie-parser';
 import 'dotenv/config';
 dotenv.config();
