@@ -1,4 +1,4 @@
-import {body, param, query} from 'express-validator';
+import { body, param, validationResult } from 'express-validator';
 
 export const createProductValidator = [
     body('title')
@@ -23,18 +23,33 @@ export const createProductValidator = [
     .exists().withMessage('Sizes are required').bail()
     .isArray({min: 1}).withMessage('Sizes must be an array with at least one element')
     .custom((sizes) => {
-        const validSizes = ['XS', 'S', 'M', 'L', 'XL'];
-        const invalidSizes = sizes.filter((size) => !validSizes.includes(size));
-        if (invalidSizes.length > 0) {
-            throw new Error(`Invalid size(s): ${invalidSizes.join(', ')}`);
+        const validSizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+        for (const item of sizes) {
+            if (!item.size || !validSizes.includes(item.size))
+                throw new Error(`Invalid size: ${item.size}`);
+            if (typeof item.Stock !== 'number' || item.Stock < 0)
+                throw new Error(`Invalid stock for size ${item.size}`);
         }
         return true;
-    }),  
+    }),
     (req, res, next) => {
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
             return res.status(400).json({ errors: errors.array() });
         }
         next();
+    }
+]
+
+export const unlistProductValidator = [
+    param('id')
+    .exists().withMessage('Product ID is required').bail()
+    .isMongoId().withMessage('Invalid Product ID format'),
+    (req, res, next) => {
+        const errors = validationResult(req);   
+        if (!errors.isEmpty()) {
+            return res.status(400).json({ errors: errors.array() });
+        }  
+        next(); 
     }
 ]
